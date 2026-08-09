@@ -1,0 +1,14 @@
+node_modules
+dist
+.vercel
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+node_modules/
+dist/
+build/
+out/
+.next/
+.vercel/

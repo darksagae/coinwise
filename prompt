@@ -1,0 +1,142 @@
+
+# Website Recreation Prompt: Coinwise Crypto Platform
+
+**Act as an award-winning UI/UX designer and expert frontend web developer.** Your task is to accurately recreate a premium, modern, and highly interactive landing page for a cryptocurrency platform called "Coinwise". 
+
+You must strictly follow the highly detailed specifications below to ensure 100% accuracy in visual design, layout, responsiveness, technical implementation, and motion design.
+
+---
+
+## 1. Visual Design System
+
+### Exact Color Palette
+- **Background (`brand-bg`)**: `#FAFAFA`
+- **Text Primary (`brand-primary`)**: `#0F172A`
+- **Text Secondary (`brand-secondary`)**: `#64748B`
+- **Brand Accent (`brand-accent`)**: `#D4AF37`
+- **Primary Gradient**: `linear-gradient(to right, #D4AF37, #c58528)`
+- **Glassmorphism / White Overlays**: `rgba(255, 255, 255, 0.7)` and `rgba(255, 255, 255, 0.8)` with backdrop blur.
+
+### Typography
+- **Primary Font Family**: `Inter`, sans-serif (Weights: 400, 500, 600, 800)
+- **Secondary Font Family**: `Outfit`, sans-serif (Fallback/Serif variable defined but default to clean sans-serif)
+- **Hero Heading**: 
+  - Size: `6xl` (mobile) / `80px` (desktop)
+  - Weight: Extrabold (`800`)
+  - Line Height: `1.05`
+  - Letter Spacing: Tight (`tracking-tight`)
+- **Body Paragraph**: 
+  - Size: `lg` (mobile) / `xl` (desktop)
+  - Weight: Medium (`500`)
+  - Line Height: Relaxed (`leading-relaxed`)
+
+---
+
+## 2. Layout Structure & Grid System
+
+- **Global Container**: Max-width of `7xl` (`max-w-7xl`), horizontally centered (`mx-auto`).
+- **Hero Section Constraint**: Full viewport height (`100dvh`), `overflow-hidden`, relative positioning.
+- **Header Structure**: Flexbox layout with space between items (`justify-between`), items centered vertically. Z-index of 50.
+- **Hero Content Structure**: Vertically and horizontally centered flex column (`flex-col items-center justify-center text-center`), spaced with precise margins. Note a negative top margin (`mt-[-100px]`) is applied to visually balance the content in the center.
+
+---
+
+## 3. Section-by-Section Content & Hierarchy
+
+### A. Header (Navigation)
+- **Logo**: 
+  - Icon: Lucide `Hexagon` (`w-8 h-8`, stroke width `2`, text color `#D4AF37`, fill `rgba(212, 175, 55, 0.2)`).
+  - Text: "COINWISE" (Bold, 2xl, tracking-wide).
+- **Desktop Navigation**: 
+  - Links: Home, About, Services, Markets, Pricing, Contact.
+  - Styling: Hidden on mobile (`hidden lg:flex`), space between links `space-x-10`, font-medium, text-sm, text opacity 80%.
+  - Active State (Home): Includes an absolute positioned pseudo-element (`after:`) acting as an active indicator (width 4px, height 2px, centered bottom, colored `#D4AF37`).
+  - Hover State: Text changes to `brand-accent` with `transition-colors`.
+- **CTA Button**: 
+  - Text: "Get Started" + Lucide `ArrowRight` (size 16).
+  - Styling: Hidden on mobile, primary gradient background, text-white, `rounded-full`, px-6, py-2.5, text-sm, font-semibold. Hover adds `shadow-lg` colored `brand-accent/30` and `transition-all`.
+
+### B. Hero Background (Video)
+- **Media Asset**: Looping background video.
+  - **Source URL**: `/1782066233149-motion_105.mp4`
+  - **Attributes**: `autoPlay`, `loop`, `muted`, `playsInline`.
+  - **Styling**: Absolute positioned, `w-full h-full object-cover`, `opacity-90`, behind all content (`z-0`).
+- **Gradient Overlay**: Top 50% of the screen has an absolute gradient fading from `brand-bg` (`#FAFAFA`) to transparent to blend the video smoothly into the top navigation.
+
+### C. Hero Content
+- **Eyebrow Tag**: 
+  - Content: Lucide `Shield` (size 14, accent color) + Text "SECURE • SIMPLE • FUTURE".
+  - Styling: Inline-flex, items-center, space-x-3, px-4, py-1.5, `rounded-full`, glassmorphism background (`bg-white/70 backdrop-blur-md`), `border border-white/50`, `shadow-sm`, text-xs, font-semibold, tracking-wider, text-brand-secondary. Margin bottom `mb-6`.
+- **Main Heading**: 
+  - Content: "Build Crypto Wealth". The word "Crypto" must have a transparent text fill clipped to the primary gradient (`bg-clip-text text-transparent bg-gradient-to-r from-[#D4AF37] to-[#c58528]`).
+  - Layout: Placed on a single or naturally wrapping line, margin bottom `mb-6`.
+- **Sub-headline Paragraph**: 
+  - Content: "Buy, trade, and grow your digital assets with a secure and trusted platform."
+  - Styling: max-width `md`, margin bottom `mb-6`.
+- **Call-to-Action Buttons**: 
+  - Container: Flex column on mobile, row on `sm` breakpoint (`flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4`).
+  - **Primary Button**: "Start Trading" + `ArrowRight` (size 18). Primary gradient background, white text, rounded-full, px-8, py-4, font-semibold. Hover: `shadow-lg shadow-brand-accent/30`.
+  - **Secondary Button**: "Explore Assets". `bg-white/80 backdrop-blur-md border border-gray-200`, `text-brand-primary`, rounded-full, px-8, py-4, font-semibold. Hover: changes to solid white background (`hover:bg-white`).
+
+---
+
+## 4. Animations & Micro-Interactions
+
+### GSAP Timeline (Initial Load Sequence)
+A highly choreographed, staggered animation sequence must run once the background video signals it is ready.
+- **Easing**: `power3.out`
+- **Initial State**: All elements must start with `opacity-0`. Vertical elements start translated down (`translate-y-12`), while the header starts shifted up (`-translate-y-[40px]`).
+- **Timeline Stagger**:
+  1. Header: animates to `y: 0`, `opacity: 1` over `1s` (delay `0.2s`).
+  2. Eyebrow Tag: animates to `y: 0`, `opacity: 1` over `1s` (delay `0.3s`).
+  3. Main Heading: animates to `y: 0`, `opacity: 1` over `1s` (delay `0.4s`).
+  4. Paragraph: animates to `y: 0`, `opacity: 1` over `1s` (delay `0.5s`).
+  5. Buttons: animates to `y: 0`, `opacity: 1` over `1s` (delay `0.6s`).
+
+### Framer Motion (Mobile Menu)
+- **Mobile Menu Toggle**: Uses `AnimatePresence`. 
+- **Animation**: `initial={{ opacity: 0, y: -20 }}`, `animate={{ opacity: 1, y: 0 }}`, `exit={{ opacity: 0, y: -20 }}` with a transition `duration: 0.2`.
+
+---
+
+## 5. Responsive Behavior
+
+- **Mobile First Approach**: Design targets mobile screens by default.
+- **Desktop Breakdown (`lg` breakpoint, typically 1024px)**:
+  - Header links become visible.
+  - Hamburger menu icon disappears.
+- **Mobile Navigation Menu**: 
+  - Absolute positioned dropdown located right below the header (`top-full right-0`), spanning full width. 
+  - Glassmorphic styling: `bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-xl`.
+  - Content: Vertically stacked links and a prominent "Get Started" button padding appropriately.
+
+---
+
+## 6. Technical Implementation Details
+
+### Architecture & Stack
+- **Framework**: React 19.x (Functional components, Hooks).
+- **Build Tool**: Vite.
+- **Styling**: Tailwind CSS v4.
+- **Icons**: `lucide-react`.
+- **Animation Libraries**: 
+  - `gsap` (for the complex, timeline-based hero load sequence).
+  - `framer-motion` (for component unmount animations like the mobile menu).
+
+### File Structure Example
+- `index.html`: Contains `<link>` tags for Google Fonts (`Inter` and `Cormorant Garamond`).
+- `src/index.css`: Sets global CSS variables for colors and fonts using `@theme` and `@layer base` directives. Defines a custom utility `.hide-scrollbar`.
+- `src/App.tsx`: Main layout wrapper rendering the `<Hero />` component.
+- `src/components/Hero.tsx`: State management for video loading, GSAP timeline definitions using `gsap.context()`, and rendering the overlay.
+- `src/components/VideoBackground.tsx`: Handles video playback, gradient overlay, and signaling the `onVideoComplete` callback.
+- `src/components/Header.tsx`: ForwardRef component rendering the navigation and handling mobile state.
+- `src/components/HeroContent.tsx`: Pure presentation component rendering the centered typographic content and buttons, utilizing GSAP target classes (`gsap-hero-heading`, etc.).
+
+### SEO & Performance
+- **Semantic HTML**: Proper use of `<header>`, `<nav>`, `<main>`, `<h1>`, and `<p>`.
+- **Performance**: The background video must load efficiently without blocking UI rendering. Use `playsInline` and `muted` to ensure autoplay policies are respected on mobile devices.
+- **Accessibility**: Ensure all interactive elements have focus states. Use correct color contrast (e.g., `#0F172A` text on `#FAFAFA` background).
+
+---
+
+By adhering to these rigorous specifications, you will generate a pixel-perfect, production-ready implementation of the Coinwise website.
